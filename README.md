@@ -19,7 +19,7 @@ A fast, bilingual informational website for **TIMUN Sfax** (Tunisian Internation
 | Animation | CSS transitions, IntersectionObserver reveal, GSAP/Motion where already used |
 | Content | Typed static records in `src/content/` |
 | i18n | Dependency-free render-time text pairs + persisted client language state |
-| Hosting target | Vercel free tier via GitHub; no paid services (enable Git LFS in the Vercel project settings so the study-guide PDFs are fetched during builds) |
+| Hosting target | Vercel free tier via GitHub; no paid services and no Git LFS setting — study-guide PDFs are stored directly in Git so Vercel serves the real files |
 
 ## Local setup
 
@@ -27,11 +27,10 @@ Requirements: Node.js 20.9+ and npm.
 
 ```powershell
 npm install
-git lfs pull
 npm run dev
 ```
 
-`git lfs pull` replaces the checked-in PDF pointers with the real study-guide files. Open <http://localhost:3000>. The browser tab title on the home page is exactly **TIMUN Sfax**.
+Open <http://localhost:3000>. The browser tab title on the home page is exactly **TIMUN Sfax**. Study-guide PDFs are committed as regular files, so a plain clone is ready to serve them.
 
 ## Verification
 
