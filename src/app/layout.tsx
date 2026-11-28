@@ -7,6 +7,8 @@ import { InteractiveBackground } from "@/components/motion/interactive-backgroun
 import { I18nAttributeRuntime, T } from "@/components/i18n";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
+import { site } from "@/content/site";
+import { SITE_URL } from "@/lib/site-url";
 import "./globals.css";
 
 // Approved pairing (Phase 2): Plus Jakarta Sans for display, Inter for body.
@@ -31,10 +33,8 @@ const siteTitle = "TIMUN Sfax";
 const siteDescription =
   "Official informational website of TIMUN Sfax, the Tunisian International Model United Nations club in Sfax, Tunisia.";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-
 export const metadata: Metadata = {
-  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: siteTitle,
     template: "%s | TIMUN Sfax",
@@ -50,6 +50,31 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
+// Structured data uses only approved identity, contact and official-channel
+// details already published on the site. It helps Google understand the brand
+// behind this page; it adds no new claims.
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  alternateName: site.fullName,
+  url: SITE_URL,
+  description: siteDescription,
+  email: "timunsfax@gmail.com",
+  telephone: "+21626828069",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Sfax",
+    addressCountry: "TN",
+  },
+  sameAs: [
+    "https://www.linkedin.com/company/timun-sfax/",
+    "https://www.facebook.com/TIMUNSFAX/?locale=fr_FR",
+    "https://www.instagram.com/timunsfax/",
+    "https://www.tiktok.com/@timun.sfax",
+  ],
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -62,6 +87,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var l=localStorage.getItem("timun-language");if(l!=="en"&&l!=="fr")l="en";document.documentElement.dataset.lang=l;document.documentElement.lang=l;}catch(e){document.documentElement.dataset.lang="en";document.documentElement.lang="en";}try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}else{document.documentElement.dataset.theme="light";}}catch(e){document.documentElement.dataset.theme="light";}})();`,
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c"),
           }}
         />
       </head>

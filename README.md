@@ -44,6 +44,18 @@ npm run build
 
 All commands must exit with code `0`. `npm run typecheck` generates Next.js route types and runs `tsc --noEmit`.
 
+## Search visibility
+
+The canonical production URL is `https://timunsfax.vercel.app`; it can be overridden with the `NEXT_PUBLIC_SITE_URL` environment variable if a custom domain is added later. `robots.txt` allows all crawlers and points to the generated `sitemap.xml`, which lists every public page.
+
+To ask Google to index the site:
+
+1. Verify a URL-prefix property for `https://timunsfax.vercel.app` in [Google Search Console](https://search.google.com/search-console).
+2. Open **Sitemaps**, submit `sitemap.xml`, and wait for Google to process it.
+3. Open a page URL in **URL Inspection** and choose **Request indexing**.
+
+Google controls indexing and ranking, so results can take a few days or longer. No paid service is required.
+
 ## Project structure
 
 | Path | Purpose |

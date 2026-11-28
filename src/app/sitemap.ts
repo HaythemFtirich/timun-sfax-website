@@ -1,26 +1,24 @@
 import type { MetadataRoute } from "next";
 import { events } from "@/content/events";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+import { SITE_URL } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  if (!siteUrl) return [];
-
-  const base = siteUrl.replace(/\/$/, "");
   const routes = [
-    "",
+    "/",
+    "/about",
     "/events",
     "/executive-board",
+    "/partner",
     "/socials",
     "/study-guides",
   ];
 
   const staticEntries: MetadataRoute.Sitemap = routes.map((route) => ({
-    url: `${base}${route || "/"}`,
+    url: `${SITE_URL}${route}`,
   }));
 
   const eventEntries: MetadataRoute.Sitemap = events.map((event) => ({
-    url: `${base}/events/${event.slug}`,
+    url: `${SITE_URL}/events/${event.slug}`,
   }));
 
   return [...staticEntries, ...eventEntries];

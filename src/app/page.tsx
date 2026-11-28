@@ -20,6 +20,7 @@ export const metadata: Metadata = {
   title: { absolute: "TIMUN Sfax" },
   description:
     "Official informational website of TIMUN Sfax, the Tunisian International Model United Nations club in Sfax, Tunisia.",
+  alternates: { canonical: "/" },
   openGraph: {
     title: "TIMUN Sfax",
     description:
