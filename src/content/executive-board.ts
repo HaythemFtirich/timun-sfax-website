@@ -22,7 +22,7 @@ export const executiveBoard: ExecutiveBoardMember[] = [
   {
     name: "Haythem Ftirich",
     position: bilingual("President of TIMUN Sfax", "Président de TIMUN Sfax"),
-    image: "/images/executive-board/haythem-ftirich.jfif",
+    image: "/images/executive-board/haythem-ftirich.jpg",
     facebook: "https://www.facebook.com/haythem.smithii/",
     linkedin: "https://www.linkedin.com/in/haythem-ftirich",
   },
@@ -32,7 +32,7 @@ export const executiveBoard: ExecutiveBoardMember[] = [
       "Vice President of TIMUN Sfax",
       "Vice-président de TIMUN Sfax",
     ),
-    image: "/images/executive-board/mohamed-zrida.jfif",
+    image: "/images/executive-board/mohamed-zrida.jpg",
     facebook: "https://www.facebook.com/mohamed.zrida.374",
     linkedin: "https://www.linkedin.com/in/mohamedzrida/",
   },
